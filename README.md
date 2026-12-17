@@ -18,7 +18,7 @@ for that project act on them. This repo is a Claude Code plugin (and a one-plugi
 - **Routing.** Each comment goes to a project folder. The first time you comment on an origin
   (`http://localhost:5173`), the composer's **Send to** list shows the folders of running Claude sessions;
   your choice is remembered for that origin. A session sees comments for its folder, a subfolder, or a
-  parent folder (a session in `~/Workspace/betzy` sees `betzy-frontend` comments).
+  parent folder (a session in `~/code/shop` sees comments routed to `~/code/shop/frontend`).
 - **Hooks push comments into the session.**
   - SessionStart: tells Claude about open comments for the project.
   - UserPromptSubmit: adds comments left since the last turn to your next message.
@@ -30,20 +30,20 @@ for that project act on them. This repo is a Claude Code plugin (and a one-plugi
 
 ## Install
 
-```sh
-claude plugin marketplace add /Users/rahulshah/Workspace/claude/plugins/ui-feedback
-claude plugin install ui-feedback@claude-extensions
-```
-
-If you used the pre-plugin setup, remove it so the tools aren't registered twice:
+Needs Node 18+ on your PATH. In a terminal:
 
 ```sh
-claude mcp remove --scope user ui-feedback
-rm ~/.claude/commands/ui-feedback.md
+claude plugin marketplace add rahulshah5/claude-ui-feedback-plugin
+claude plugin install ui-feedback@rahulshah5-plugins
 ```
 
-After changing code here, run `claude plugin marketplace update claude-extensions` and
-`claude plugin update ui-feedback@claude-extensions`, then restart the sessions.
+Then restart any running Claude Code sessions, and put the overlay on your app (below).
+
+To get updates: `claude plugin marketplace update rahulshah5-plugins`, then
+`claude plugin update ui-feedback@rahulshah5-plugins`, and restart the sessions.
+
+Working on the plugin itself? Add your clone as the marketplace instead
+(`claude plugin marketplace add /path/to/clone`) so edits are picked up after an update and restart.
 
 ## Put the overlay on a page
 
@@ -95,3 +95,7 @@ copy is used and the extension only forwards its shortcut.
   bridge approves only for allowed origins. Comment text reaches Claude as instructions, so keep the allowed
   origins to pages you control.
 - No dependencies, Node 18+.
+
+## License
+
+MIT, see `LICENSE`.

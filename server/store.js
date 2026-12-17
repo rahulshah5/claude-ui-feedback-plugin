@@ -57,7 +57,7 @@ function activeSessions() {
 }
 
 // A comment belongs to a session when the session runs in the comment's project folder,
-// inside it, or in a parent of it (a session in ~/work/betzy sees betzy/frontend comments).
+// inside it, or in a parent of it (a session in ~/code/shop sees shop/frontend comments).
 function belongsTo(project, cwd) {
   if (!project || !cwd) return false;
   const p = path.resolve(project);

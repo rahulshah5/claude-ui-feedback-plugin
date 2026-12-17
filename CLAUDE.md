@@ -6,8 +6,7 @@ session for that project picks them up and acts on them. User-facing docs: `READ
 ## Layout
 
 - `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`: this folder is both the plugin and a
-  one-plugin local marketplace named `claude-extensions`. Installed at user scope as
-  `ui-feedback@claude-extensions`, read directly from this folder.
+  one-plugin marketplace named `rahulshah5-plugins` (install id `ui-feedback@rahulshah5-plugins`).
 - `.mcp.json`: starts `server/server.js` in every session.
 - `server/server.js`: MCP over stdio (`list_feedback`, `get_feedback`, `resolve_feedback`) and the HTTP
   bridge on 127.0.0.1:7777 (`/overlay.js`, `/health`, `/comments`, `/projects`). Only one session holds the
@@ -25,11 +24,9 @@ session for that project picks them up and acts on them. User-facing docs: `READ
 
 ## History
 
-- v0.1 (before 2026-12-14): Chrome extension + bridge, registered by hand with `claude mcp add --scope user`
-  and a copied command file. Lived at `~/Workspace/claude-extensions`.
-- v0.2 (2026-12-14): turned into a plugin with session routing, push hooks, script-tag overlay and React
-  source detection. Moved here the same day. The chat that built it was started in `~/Workspace/betzy` and
-  a copy of its transcript is in this folder's Claude history (`claude --resume`).
+- v0.1: Chrome extension + bridge, registered by hand with `claude mcp add` and a copied command file.
+- v0.2 (2026-12): turned into a plugin with session routing, push hooks, script-tag overlay and React
+  source detection.
 
 ## Verified vs. not yet
 
@@ -42,7 +39,7 @@ session for that project picks them up and acts on them. User-facing docs: `READ
   node_modules) wasn't skipped as an internal frame; fixed in `INTERNAL`.
 - Not yet seen: React ≤18 `_debugSource` on a real app; a Vite/TanStack app's stack (frames under
   `/node_modules/.vite/deps/` should be skipped).
-- Test on a throwaway page, never on the user's real apps (e.g. Betzy).
+- Test on a throwaway page (see Testing tips), never on a real app the user is working on.
 
 ## Ideas not built yet
 
@@ -56,4 +53,7 @@ session for that project picks them up and acts on them. User-facing docs: `READ
 Run a throwaway bridge so the live one isn't touched:
 `UI_FEEDBACK_PORT=7788 UI_FEEDBACK_DIR=/tmp/uif node server/server.js` (from a project folder), and
 pipe JSON like `{"session_id":"A","cwd":"..."}` into `node hooks/hook.js <mode>` to exercise the hooks.
+For the overlay, serve a scratch HTML page on a spare localhost port with
+`<script src="http://127.0.0.1:7777/overlay.js">`; for React detection, render a few components with React 19
+from `https://esm.sh/react@19?dev` and `https://esm.sh/react-dom@19/client?dev`.
 `claude plugin validate .` checks the manifests.

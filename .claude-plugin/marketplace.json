@@ -1,7 +1,9 @@
 {
-  "name": "claude-extensions",
-  "description": "Local plugins",
-  "owner": { "name": "local" },
+  "name": "rahulshah5-plugins",
+  "description": "Claude Code plugins by rahulshah5",
+  "owner": {
+    "name": "rahulshah5"
+  },
   "plugins": [
     {
       "name": "ui-feedback",
