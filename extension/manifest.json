@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Claude UI Feedback",
+  "version": "0.2.0",
+  "description": "Click any element, leave a comment or instruction, and let Claude Code act on it.",
+  "permissions": ["scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Toggle annotate mode (Alt+Shift+C)" },
+  "commands": {
+    "toggle-annotate": {
+      "suggested_key": { "default": "Alt+Shift+C" },
+      "description": "Toggle annotate mode"
+    }
+  },
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle" }
+  ]
+}

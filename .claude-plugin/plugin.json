@@ -1,0 +1,6 @@
+{
+  "name": "ui-feedback",
+  "version": "0.2.0",
+  "description": "Leave comments on elements of your running web app and have the Claude session for that project act on them. Bridge + MCP tools, browser overlay, and hooks that deliver new comments into the session.",
+  "keywords": ["ui", "feedback", "browser", "frontend", "review"]
+}

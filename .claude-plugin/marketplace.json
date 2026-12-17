@@ -1,0 +1,13 @@
+{
+  "name": "claude-extensions",
+  "description": "Local plugins",
+  "owner": { "name": "local" },
+  "plugins": [
+    {
+      "name": "ui-feedback",
+      "description": "Comment on elements of your running web app; the Claude session for that project picks the comments up and acts on them.",
+      "source": "./",
+      "category": "development"
+    }
+  ]
+}

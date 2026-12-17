@@ -1,0 +1,28 @@
+{
+  "description": "UI Feedback: deliver comments left in the browser into the Claude session for that project",
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/hook.js\" session-start", "timeout": 10 }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/hook.js\" prompt", "timeout": 10 }] }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/hook.js\" stop",
+            "timeout": 3600,
+            "asyncRewake": true,
+            "rewakeMessage": "New UI feedback arrived from the browser. Handle it, then continue waiting for the user:",
+            "rewakeSummary": "New UI feedback"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      { "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/hook.js\" session-end", "timeout": 10 }] }
+    ]
+  }
+}
